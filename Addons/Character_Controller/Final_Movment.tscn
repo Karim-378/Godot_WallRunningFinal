@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bwvevrhijrp3f"]
+
+[ext_resource type="Script" uid="uid://cax5i8kr8o67" path="res://Addons/Character_Controller/Final_movment.gd" id="1_ee3v5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v8jmb"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gmbny"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1151022628]
+script = ExtResource("1_ee3v5")
+JUMP_VELOCITY = 6.0
+AIR_JUMP_VELOCITY = 4.5
+MAX_JUMPS = 2
+wall_jump_force = 8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1979439771]
+shape = SubResource("CapsuleShape3D_v8jmb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=580112926]
+mesh = SubResource("CapsuleMesh_gmbny")
+
+[node name="Head" type="Node3D" parent="." unique_id=1503774802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2134006256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="RayCastLeft" type="RayCast3D" parent="Head" unique_id=1661444674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+target_position = Vector3(0.75, 0, 0)
+
+[node name="RayCastRight" type="RayCast3D" parent="Head" unique_id=1128079667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+target_position = Vector3(-0.75, 0, 0)
